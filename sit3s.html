@@ -44,19 +44,23 @@
 </ul>
 </section>
 
-<p class="subtle" id="hint">the internal ones only show up from inside my tailnet — connect and reload.</p>
+<p class="subtle" id="hint">the internal ones are tailnet-only — connect to tailscale and reload.</p>
 
 <script>
-// Every internal site hangs off 100.81.132.104, which is unroutable from the
-// open internet, so a request to one either answers or dies on TCP connect.
-// no-cors keeps it a blind reachability test: any HTTP status counts as alive.
-fetch("https://dns.br3.space/", {
-  mode: "no-cors",
+// The browser cannot know its own tailnet address, so ask the box: caddy
+// answers "tailnet 100.x" only for clients inside 100.64.0.0/10, "public"
+// for everyone else. Anything unreachable (no tailscale) also counts as public.
+fetch("https://tailnet.br3.space/", {
   cache: "no-store",
   signal: AbortSignal.timeout(5000)
-}).then(function () {
+}).then(function (r) {
+  return r.text();
+}).then(function (body) {
+  var bits = body.trim().split(" ");
+  if (bits[0] !== "tailnet") return;
   document.getElementById("internal").hidden = false;
-  document.getElementById("hint").hidden = true;
+  document.getElementById("hint").textContent =
+    "you are on the tailnet as " + bits[1] + ", so the internal ones are unlocked.";
 }).catch(function () {});
 </script>
 </div>
