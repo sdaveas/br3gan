@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sit3s</title>
+<link rel="stylesheet" href="style.css">
+<meta name="description" content="every site I run, public and internal">
+<meta property="og:title" content="sit3s">
+<meta property="og:url" content="https://me.br3.space/sit3s.html">
+<meta property="og:description" content="every site I run, public and internal">
+</head>
+<body>
+<div class="wrap">
+<nav>
+<a href="./">br3</a>
+<a href="./gall3ry.html">gall3ry</a>
+<a href="./b3ats.html">b3ats</a>
+<a href="./sit3s.html" class="active">sit3s</a>
+</nav>
+<h1>sit3s</h1>
+<p class="subtle">things I made that live on a URL.</p>
+
+<h2>public</h2>
+<ul class="contact">
+<li><a href="https://cinema.br3.space">cinema</a> — showtimes for every cinema in Athens, with filters and a map</li>
+<li><a href="https://solvay.br3.space">solvay</a> — the 29 physicists of the 1927 Solvay photo, narrated</li>
+<li><a href="https://workout.br3.space">workout</a> — offline-first workout companion</li>
+<li><a href="https://waw.br3.space">waw</a> — open your mouth at the camera, hear a waaaw</li>
+<li><a href="https://money.br3.space">money</a> — what I have, my portfolio</li>
+<li><a href="https://me.br3.space">me</a> — this site</li>
+</ul>
+
+<section id="internal" hidden>
+<h2>inside the tailnet</h2>
+<ul class="contact">
+<li><a href="https://vault.br3.space">vault</a> — bitwarden</li>
+<li><a href="https://home.br3.space">home</a> — home assistant</li>
+<li><a href="https://openclaw.br3.space">openclaw</a> — ash, my assistant</li>
+<li><a href="https://opencode.br3.space">opencode</a> — the coding agent server</li>
+<li><a href="https://insta.br3.space">insta</a> — 00sgram, one post at a time</li>
+<li><a href="https://cast.br3.space">cast</a> — stream projector</li>
+<li><a href="https://dns.br3.space">dns</a> — adguard home</li>
+</ul>
+</section>
+
+<p class="subtle" id="hint">the internal ones only show up from inside my tailnet — connect and reload.</p>
+
+<script>
+// Every internal site hangs off 100.81.132.104, which is unroutable from the
+// open internet, so a request to one either answers or dies on TCP connect.
+// no-cors keeps it a blind reachability test: any HTTP status counts as alive.
+fetch("https://dns.br3.space/", {
+  mode: "no-cors",
+  cache: "no-store",
+  signal: AbortSignal.timeout(2500)
+}).then(function () {
+  document.getElementById("internal").hidden = false;
+  document.getElementById("hint").hidden = true;
+}).catch(function () {});
+</script>
+</div>
+</body>
+</html>
