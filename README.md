@@ -9,7 +9,8 @@ Personal site: a landing page, a photo gallery, and a few beats.
 - **`index.html`** — home. Cover photo, plus where to find me (mail, Twitter, GitHub).
 - **`gall3ry.html`** — photo gallery. Column toggle (1/2/3), click to zoom, arrow keys to move, Esc to close.
 - **`b3ats.html`** — SoundCloud embed of [soundcloud.com/itsthebr3/sets/beats](https://soundcloud.com/itsthebr3/sets/beats).
-- **`style.css`** — all styling, shared by the three pages.
+- **`proj3cts.html`** — every project/site I run, public and tailnet-only.
+- **`style.css`** — all styling, shared by the pages.
 
 ## Assets
 
