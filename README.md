@@ -2,7 +2,7 @@
 
 Personal site: a landing page, a photo gallery, and a few beats.
 
-**Live:** https://sdaveas.github.io/br3gan/
+**Live:** https://me.br3.space/
 
 ## Pages
 
